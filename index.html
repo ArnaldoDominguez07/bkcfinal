@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basama's Knowledge Cup - Gran Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-logo"></div>
+        <h1>Basama's Knowledge Cup - Gran Final</h1>
+    </header>
+
+    <main class="main-container">
+        <!-- Botón simple para girar la ruleta -->
+        <div class="ruleta-boton-container">
+            <button id="btn-girar" class="btn-girar-simple">🎲 GIRAR RULETA</button>
+            
+            <!-- Contadores de estadísticas -->
+            <div class="contadores-estadisticas">
+                <!-- Contador de preguntas totales -->
+                <div class="contador-preguntas contador-total">
+                    <div class="contador-icono">📊</div>
+                    <div class="contador-texto">
+                        <span class="contador-numero" id="preguntas-totales">0</span>
+                        <span class="contador-etiqueta">Preguntas Totales</span>
+                    </div>
+                </div>
+                
+                <!-- Contador de preguntas correctas -->
+                <div class="contador-preguntas contador-correctas">
+                    <div class="contador-icono">✅</div>
+                    <div class="contador-texto">
+                        <span class="contador-numero" id="preguntas-correctas">0</span>
+                        <span class="contador-etiqueta">Correctas</span>
+                    </div>
+                </div>
+                
+                <!-- Contador de preguntas incorrectas -->
+                <div class="contador-preguntas contador-incorrectas">
+                    <div class="contador-icono">❌</div>
+                    <div class="contador-texto">
+                        <span class="contador-numero" id="preguntas-incorrectas">0</span>
+                        <span class="contador-etiqueta">Incorrectas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Inferior: 3 Columnas -->
+        <section class="bottom-section">
+            <!-- Columna Izquierda: Historial -->
+            <div class="historial-column">
+                <div class="historial">
+                    <h2>📋 Historial de Ronda</h2>
+                    <ul id="historial-list"></ul>
+                </div>
+            </div>
+
+            <!-- Columna Central: Controles y Ranking -->
+            <div class="central-column">
+                <div class="game-controls">
+                    <h2>🎮 Control de Juego</h2>
+                    <div class="turnos-container">
+                        <p>El turno es para: <strong id="turno-actual">--</strong></p>
+                        <div id="turnos-botones" class="turnos-botones-horizontal"></div>
+                    </div>
+
+                    <div class="respuesta-container">
+                        <h3>📝 Pregunta</h3>
+                        <p>Asignatura: <strong id="asig-pregunta">--</strong></p>
+                        <div class="respuesta-botones">
+                            <button id="btn-correcta">✅ Correcta</button>
+                            <button id="btn-incorrecta">❌ Incorrecta</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ranking-container">
+                    <h2>📊 Ranking de Equipos</h2>
+                    <div id="ranking-equipos"></div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Materias -->
+            <div class="materias-column">
+                <div class="materias-container">
+                    <h2>📚 Materias Disponibles</h2>
+                    <div id="materias-disponibles"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ventana Modal para la Ruleta -->
+    <div id="modal-ruleta" class="modal-ruleta">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2>🎯 Ruleta de Asignaturas</h2>
+            </div>
+            <div class="modal-body">
+                <div id="ruleta" class="ruleta-modal">
+                    <div class="ruleta-centro">
+                        <div class="ruleta-flecha"></div>
+                        <div id="asignatura-centro" class="asignatura-centro">¡GIRANDO!</div>
+                    </div>
+                </div>
+                <div id="resultado-ruleta" class="resultado-ruleta">
+                    <h3 id="asignatura-elegida">¡Girando la ruleta!</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de Modales para Alertas -->
+    <div id="modal-alerta" class="modal-alerta">
+        <div class="modal-alerta-contenido">
+            <div class="modal-alerta-header">
+                <div id="modal-alerta-icono" class="modal-alerta-icono">🎉</div>
+                <h2 id="modal-alerta-titulo">¡Éxito!</h2>
+            </div>
+            <div class="modal-alerta-body">
+                <p id="modal-alerta-mensaje">Mensaje de la alerta</p>
+            </div>
+            <div class="modal-alerta-footer">
+                <button id="modal-alerta-boton" class="modal-alerta-btn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
